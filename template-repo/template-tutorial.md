@@ -144,3 +144,30 @@ python -m hello_app   # http://localhost:8000/docs
 ```
 
 Jak zrobisz `gh auth login`, mogę od razu utworzyć repo i wypchnąć gałęzie.
+
+Na GitHubie:
+
+1. Otwórz: [https://github.com/settings/tokens](https://github.com/settings/tokens)  
+   (albo: avatar → **Settings** → **Developer settings** → **Personal access tokens**)
+
+2. Wybierz typ:
+   - **Fine-grained** (zalecane) → *Generate new token*
+   - albo **Classic** → *Generate new token (classic)*
+
+### Fine-grained (lepsze do `PUBLISH_TOKEN`)
+- **Resource owner:** `pythonms`
+- **Repository access:** tylko `hello-pub`
+- **Permissions → Repository:**
+  - **Contents:** Read and write  
+  - **Metadata:** Read (domyślnie)
+- Wygeneruj, skopiuj token raz
+
+### Classic (prostsze, szersze)
+- Scope: **`repo`** (pełny dostęp do prywatnych/publicznych repo w koncie)
+- Działa, ale ma więcej uprawnień niż trzeba
+
+Potem w **hello-priv** → Settings → Environments → `public-publish` → Secret:
+
+`PUBLISH_TOKEN` = wklejony PAT
+
+Do `gh auth login` możesz użyć tego samego tokena (classic z `repo` + ewentualnie `workflow`) albo osobnego.
