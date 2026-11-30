@@ -134,6 +134,7 @@ Na **hello-priv** → Environment `public-publish`:
 - Variable `PUBLIC_REPOSITORY` = `pythonms/hello-pub`
 - Secret `PUBLISH_TOKEN` (PAT z `contents:write` na pub)
 - Settings: tylko squash merge, message = PR title
+- Allow GitHub Actions to create and approve pull requests !
 
 ### Lokalny smoke teraz
 
