@@ -96,3 +96,51 @@ Proces git/release zostaje; zmieniasz CI/build.
 | Bump / sync / promote | bez zmian | bez zmian (`__version__.py` + skrypty) |
 
 Jak masz konkretne nazwy repo (org + priv/pub), mogę wypisać gotowe komendy `sed`/`rg` pod Twoje placeholdery albo od razu dostosować workflowy pod Node w kopii szablonu.
+
+Gotowe lokalnie. Aplikacja FastAPI + pełny proces priv→pub.
+
+### Co powstało
+| Katalog | Rola |
+|---------|------|
+| `/home/ms/proj/github-ext/hello-priv` | prywatne (app + workflowy) |
+| `/home/ms/proj/github-ext/hello-pub` | stub publiczny |
+
+App: `GET /`, `/health`, `/version` · **65 testów OK**.
+
+### Co Ty musisz zrobić (GitHub)
+
+`gh` ma **nieważny token** — bez tego nie utworzę remote’ów.
+
+```sh
+gh auth login -h github.com
+```
+
+Potem (albo z [PRACTICE.md](hello-priv/PRACTICE.md)):
+
+```sh
+# 1) utwórz i wypchnij priv
+gh repo create pythonms/hello-priv --private \
+  --source=/home/ms/proj/github-ext/hello-priv --remote=origin --push
+
+cd /home/ms/proj/github-ext/hello-priv
+git checkout -b dev && git push -u origin dev
+
+# 2) pub
+gh repo create pythonms/hello-pub --public --description "Public mirror of hello-priv"
+git remote add public git@github.com:pythonms/hello-pub.git
+```
+
+Na **hello-priv** → Environment `public-publish`:
+- Variable `PUBLIC_REPOSITORY` = `pythonms/hello-pub`
+- Secret `PUBLISH_TOKEN` (PAT z `contents:write` na pub)
+- Settings: tylko squash merge, message = PR title
+
+### Lokalny smoke teraz
+
+```sh
+cd /home/ms/proj/github-ext/hello-priv
+source .venv/bin/activate
+python -m hello_app   # http://localhost:8000/docs
+```
+
+Jak zrobisz `gh auth login`, mogę od razu utworzyć repo i wypchnąć gałęzie.
